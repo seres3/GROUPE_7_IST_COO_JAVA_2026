@@ -35,7 +35,8 @@ public class FenetreConnexion extends JFrame {
         String mdp = new String(champMdp.getPassword());
         for (Utilisateur u : comptes) {
             if (u.getLogin().equals(login) && u.verifierMotDePasse(mdp)) {
-                JOptionPane.showMessageDialog(this, "Bienvenue ! Rôle : " + u.getRole());
+                new FenetrePrincipale(u).setVisible(true);
+dispose();
                 return;
             }
         }
