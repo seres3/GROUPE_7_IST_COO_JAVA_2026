@@ -79,6 +79,15 @@ public class PanneauChambres extends JPanel {
     private void modifier() {
         int i = indexSelectionne();
         if (i < 0) return;
+        try {
+            if (new hotel.dao.ReservationDAO().chambreUtilisee(chambres.get(i).getNumero())) {
+        erreur("Cette chambre a des réservations.");
+        return;
+            }
+        } catch (IOException ex) {
+            erreur("Impossible de vérifier les réservations.");
+            return;
+        }
         Chambre ancienne = chambres.get(i);
         Chambre nouvelle = ChambreDAO.creer((String) type.getSelectedItem(), ancienne.getNumero());
         nouvelle.changerEtat(ancienne.getEtat());
@@ -89,6 +98,15 @@ public class PanneauChambres extends JPanel {
     private void supprimer() {
         int i = indexSelectionne();
         if (i < 0) return;
+        try {
+            if (new hotel.dao.ReservationDAO().chambreUtilisee(chambres.get(i).getNumero())) {
+                erreur("Cette chambre a des réservations.");
+                return;
+            }
+        } catch (IOException ex) {
+            erreur("Impossible de vérifier les réservations.");
+            return;
+        }
         int reponse = JOptionPane.showConfirmDialog(this, "Supprimer cette chambre ?",
                 "Confirmation", JOptionPane.YES_NO_OPTION);
         if (reponse == JOptionPane.YES_OPTION) {
