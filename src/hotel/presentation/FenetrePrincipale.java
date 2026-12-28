@@ -13,7 +13,7 @@ public class FenetrePrincipale extends JFrame {
             ajouter(onglets, "Réservations");
             ajouter(onglets, "Arrivées et départs");
         } else {
-            ajouter(onglets, "Chambres");
+            onglets.addTab("Chambres", new PanneauChambres());
             ajouter(onglets, "Planning");
             ajouter(onglets, "Statistiques");
         }
