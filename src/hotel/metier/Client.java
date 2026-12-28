@@ -19,4 +19,6 @@ public class Client {
     public String getId() { return id; }
     public String getTelephone() { return telephone; }
     public String getPieceIdentite() { return pieceIdentite; }
+    public String getNom() { return nom; }
+    public String getPrenom() { return prenom; }
 }

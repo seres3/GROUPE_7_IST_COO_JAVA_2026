@@ -9,7 +9,7 @@ public class FenetrePrincipale extends JFrame {
 
         JTabbedPane onglets = new JTabbedPane();
         if (utilisateur.getRole() == Role.RECEPTIONNISTE) {
-            ajouter(onglets, "Clients");
+            onglets.addTab("Clients", new PanneauClients());
             ajouter(onglets, "Réservations");
             ajouter(onglets, "Arrivées et départs");
         } else {
