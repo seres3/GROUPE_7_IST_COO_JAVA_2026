@@ -1,15 +1,12 @@
 package hotel.presentation;
 
-import hotel.metier.*;
+import hotel.dao.UtilisateurDAO;
+import hotel.metier.Utilisateur;
 import java.awt.GridLayout;
+import java.io.IOException;
 import javax.swing.*;
 
 public class FenetreConnexion extends JFrame {
-    // Comptes de test, à déplacer ensuite dans la couche dao
-    private final Utilisateur[] comptes = {
-        new Utilisateur("reception", "1234", Role.RECEPTIONNISTE),
-        new Utilisateur("responsable", "1234", Role.RESPONSABLE)
-    };
     private final JTextField champLogin = new JTextField();
     private final JPasswordField champMdp = new JPasswordField();
 
@@ -33,14 +30,21 @@ public class FenetreConnexion extends JFrame {
     private void connecter() {
         String login = champLogin.getText().trim();
         String mdp = new String(champMdp.getPassword());
-        for (Utilisateur u : comptes) {
-            if (u.getLogin().equals(login) && u.verifierMotDePasse(mdp)) {
-                new FenetrePrincipale(u).setVisible(true);
-dispose();
-                return;
+        try {
+            for (Utilisateur u : new UtilisateurDAO().charger()) {
+                if (u.getLogin().equals(login) && u.verifierMotDePasse(mdp)) {
+                    new FenetrePrincipale(u).setVisible(true);
+                    dispose();
+                    return;
+                }
             }
+            erreur("Identifiant ou mot de passe incorrect.");
+        } catch (IOException | RuntimeException ex) {
+            erreur("Impossible de lire le fichier des comptes.");
         }
-        JOptionPane.showMessageDialog(this, "Identifiant ou mot de passe incorrect.",
-                "Erreur", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private void erreur(String message) {
+        JOptionPane.showMessageDialog(this, message, "Erreur", JOptionPane.ERROR_MESSAGE);
     }
 }
