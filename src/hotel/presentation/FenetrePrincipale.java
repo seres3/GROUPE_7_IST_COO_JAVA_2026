@@ -14,8 +14,8 @@ public class FenetrePrincipale extends JFrame {
             onglets.addTab("Arrivées et départs", new PanneauSejours());
         } else {
             onglets.addTab("Chambres", new PanneauChambres());
-            ajouter(onglets, "Planning");
-            ajouter(onglets, "Statistiques");
+            onglets.addTab("Planning", new PanneauPlanning());
+            onglets.addTab("Statistiques", new PanneauStatistiques());
         }
         add(onglets);
 
