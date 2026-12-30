@@ -2,7 +2,9 @@ package hotel.presentation;
 
 import hotel.dao.UtilisateurDAO;
 import hotel.metier.Utilisateur;
+import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.io.IOException;
 import javax.swing.*;
 
@@ -12,17 +14,26 @@ public class FenetreConnexion extends JFrame {
 
     public FenetreConnexion() {
         super("Connexion");
-        setLayout(new GridLayout(3, 2, 10, 10));
-        add(new JLabel("Identifiant :"));
-        add(champLogin);
-        add(new JLabel("Mot de passe :"));
-        add(champMdp);
+        setIconImage(new ImageIcon("images/logo.png").getImage());
+
+        JPanel formulaire = new JPanel(new GridLayout(3, 2, 10, 10));
+        formulaire.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        formulaire.add(new JLabel("Identifiant :"));
+        formulaire.add(champLogin);
+        formulaire.add(new JLabel("Mot de passe :"));
+        formulaire.add(champMdp);
         JButton bouton = new JButton("Se connecter");
-        add(new JLabel());
-        add(bouton);
+        formulaire.add(new JLabel());
+        formulaire.add(bouton);
+
+        Image photo = new ImageIcon("images/hotel.jpg").getImage()
+                .getScaledInstance(360, 240, Image.SCALE_SMOOTH);
+        add(new JLabel(new ImageIcon(photo)), BorderLayout.NORTH);
+        add(formulaire, BorderLayout.CENTER);
+
         bouton.addActionListener(e -> connecter());
         getRootPane().setDefaultButton(bouton);
-        setSize(350, 160);
+        pack();
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
     }

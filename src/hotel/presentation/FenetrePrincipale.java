@@ -6,6 +6,7 @@ import javax.swing.*;
 public class FenetrePrincipale extends JFrame {
     public FenetrePrincipale(Utilisateur utilisateur) {
         super("Gestion de l'hôtel - " + utilisateur.getRole());
+        setIconImage(new ImageIcon("images/logo.png").getImage());
 
         JTabbedPane onglets = new JTabbedPane();
         if (utilisateur.getRole() == Role.RECEPTIONNISTE) {
