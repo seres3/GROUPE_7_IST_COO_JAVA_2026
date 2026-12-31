@@ -6,6 +6,7 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.io.IOException;
+import java.util.List;
 import javax.swing.*;
 
 public class FenetreConnexion extends JFrame {
@@ -42,7 +43,8 @@ public class FenetreConnexion extends JFrame {
         String login = champLogin.getText().trim();
         String mdp = new String(champMdp.getPassword());
         try {
-            for (Utilisateur u : new UtilisateurDAO().charger()) {
+            List<Utilisateur> utilisateurs = new UtilisateurDAO().charger();
+            for (Utilisateur u : utilisateurs) {
                 if (u.getLogin().equals(login) && u.verifierMotDePasse(mdp)) {
                     new FenetrePrincipale(u).setVisible(true);
                     dispose();
@@ -50,8 +52,8 @@ public class FenetreConnexion extends JFrame {
                 }
             }
             erreur("Identifiant ou mot de passe incorrect.");
-        } catch (IOException | RuntimeException ex) {
-            erreur("Impossible de lire le fichier des comptes.");
+        } catch (IOException ex) {
+            erreur("Impossible de lire le fichier des comptes : " + ex.getMessage());
         }
     }
 
